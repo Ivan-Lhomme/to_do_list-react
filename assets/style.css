@@ -1,0 +1,152 @@
+/* Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+}
+
+body {
+  background: #f4f6fb;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 40px 16px;
+}
+
+/* App container */
+#root {
+  width: 100%;
+  max-width: 600px;
+}
+
+/* ===== Form ===== */
+#addTask {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+#addTask input {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #d0d7e2;
+  font-size: 14px;
+}
+
+#addTask input:focus {
+  outline: none;
+  border-color: #4f46e5;
+}
+
+#addTask button {
+  padding: 10px 16px;
+  border-radius: 6px;
+  border: none;
+  background: #4f46e5;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#addTask button:hover {
+  background: #4338ca;
+}
+
+/* ===== Tasks list ===== */
+#tasks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+/* ===== Single task ===== */
+.task {
+  padding: 16px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* centers content horizontally */
+  text-align: center; /* centers text */
+  gap: 8px;
+}
+.task.completed-false {
+  background: white;
+  border: 1px solid #e5e9f2;
+}
+.task.completed-true {
+  background: #ecfdf5; /* light green */
+  border: 1px solid #10b981;
+  opacity: 0.85;
+}
+
+.task h2 {
+  font-size: 18px;
+  color: #111827;
+}
+
+.task p {
+  font-size: 14px;
+  color: #4b5563;
+}
+
+.task.completed-true h2,
+.task.completed-true p {
+  text-decoration: line-through;
+  color: #6b7280;
+}
+
+/* Buttons inside task */
+.task button {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* Completed button */
+.task button:first-of-type {
+  background: #10b981;
+  color: white;
+}
+
+.task button:first-of-type:hover {
+  background: #059669;
+}
+
+.task.completed-true button:first-of-type {
+  background: #9ca3af;
+}
+
+.task.completed-true button:first-of-type:hover {
+  background: #9ca3af;
+}
+
+/* Delete button */
+.task button:last-of-type {
+  background: #ef4444;
+  color: white;
+}
+
+.task button:last-of-type:hover {
+  background: #dc2626;
+}
+
+@media (max-width: 900px) {
+  #tasks {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  #tasks {
+    grid-template-columns: 1fr;
+  }
+}
